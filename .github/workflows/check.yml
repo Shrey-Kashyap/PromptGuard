@@ -17,3 +17,21 @@ jobs:
         with:
           name: PromptGuard-extension
           path: extension/
+  mcp-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r mcp_server/requirements.txt Pillow
+      - run: python mcp_server/check.py > demo.json
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: python mcp_server/demo.py < demo.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PromptGuard-demo
+          path: PromptGuard-demo.mp4
