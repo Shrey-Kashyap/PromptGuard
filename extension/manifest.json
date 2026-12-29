@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "PromptGuard \u2022 Local prompt redaction",
+  "version": "0.3.0",
+  "description": "Locally mask selected email addresses, phone numbers and secrets in ChatGPT text submissions.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "core.js",
+        "guard.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "panel.html",
+    "default_title": "PromptGuard \u2014 private draft"
+  }
+}
